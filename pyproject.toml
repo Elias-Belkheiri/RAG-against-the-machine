@@ -1,0 +1,39 @@
+[project]
+name = "rag-against-the-machine"
+version = "0.1.0"
+description = "RAG system for the vLLM codebase"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic",
+    "fire",
+    "tqdm",
+    "transformers",
+    "torch",
+    "numpy",
+    "sentence-transformers",
+    "faiss-cpu",
+    "accelerate",
+    "flake8",
+    "mypy",
+    "types-tqdm",
+    "nltk>=3.10.3",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["src"]
+
+[tool.mypy]
+ignore_missing_imports = true
+exclude = [
+    "^vllm-0\\.10\\.1/",
+    "^data/",
+    "^\\.venv/",
+]
+
+
+
